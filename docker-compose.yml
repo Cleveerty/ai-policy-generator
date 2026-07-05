@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  ai-policy-generator:
+    build: .
+    container_name: ai-policy-generator
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DATABASE_URL=sqlite:///./documents.db
+      - DEBUG=False
+      - APP_NAME=AI Policy Generator
+    volumes:
+      - ./documents.db:/app/documents.db
+    restart: unless-stopped
